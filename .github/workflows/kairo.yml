@@ -1,0 +1,32 @@
+name: Kairo desktop and extension
+on:
+  push:
+    branches: [test-kairo-02]
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: Expand-Archive kairo/source.zip staging
+      - working-directory: staging
+        run: |
+          npm ci
+          node node_modules/electron/install.js
+          node_modules/electron/dist/electron.exe verify.cjs
+  extension:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          unzip -q kairo/source.zip -d staging
+          cd staging
+          npm install --no-save playwright@1.56.1
+          npx playwright install chromium
+          node extension-test.cjs
