@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://shahal806.github.io/sitemap.xml
