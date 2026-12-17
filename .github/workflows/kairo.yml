@@ -1,32 +1,67 @@
-name: Kairo desktop and extension
+name: Kairo release checks
 on:
   push:
     branches: [test-kairo-02]
 permissions:
   contents: read
 jobs:
-  windows:
-    runs-on: windows-latest
-    timeout-minutes: 8
+  desktop:
+    strategy:
+      matrix:
+        os: [windows-latest,ubuntu-24.04]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-      - run: Expand-Archive kairo/source.zip staging
-      - working-directory: staging
+      - shell: bash
         run: |
-          npm ci
-          node node_modules/electron/install.js
-          node_modules/electron/dist/electron.exe verify.cjs
+          set -e
+          python -m zipfile -e kairo/source.zip staging
+          cd staging
+          npm ci --ignore-scripts
+          if [ "$RUNNER_OS" = Windows ]; then
+            python build.py win32
+            python -m zipfile -e Kairo-win32-x64.zip check
+            ./check/Kairo.exe --verify-kairo
+          else
+            python build.py linux
+            unzip -q Kairo-linux-x64.zip -d check
+            xvfb-run -a check/Kairo --verify-kairo --disable-gpu --no-sandbox
+          fi
+          test -s home.png
+      - uses: actions/upload-artifact@v4
+        with:
+          name: desktop-${{ runner.os }}
+          path: staging/Kairo-*.zip
   extension:
     runs-on: ubuntu-24.04
-    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v6
       - run: |
           unzip -q kairo/source.zip -d staging
           cd staging
+          unzip -oq ../kairo/extension.zip -d app
           npm install --no-save playwright@1.56.1
           npx playwright install chromium
           node extension-test.cjs
+  stage:
+    needs: [desktop,extension]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: desktop-*
+          merge-multiple: true
+          path: kairo
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd kairo
+          sha256sum *.zip > SHA256SUMS.txt
+          gh release create kairo-v0.3.0 --draft --prerelease --target "$GITHUB_SHA" --title 'Kairo 0.3 · Desktop and extension preview' --notes 'Extract the full Windows or Linux x64 ZIP and launch Kairo. Unsigned builds. For Chromium use Load unpacked with the extracted extension. See README.md inside source.zip for limitations, privacy and backup details. AI requires a separately configured provider.' *.zip SHA256SUMS.txt
