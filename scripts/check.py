@@ -2,7 +2,7 @@ import json,hashlib,re,sys,subprocess,xml.etree.ElementTree as ET
 from pathlib import Path
 from urllib.parse import urlsplit
 urls=[v.text for v in ET.parse('sitemap.xml').iterfind('.//{*}loc')]
-assert len(urls)==len(set(urls))==10
+assert len(urls)==len(set(urls))==12
 assert Path('google0a1030c0186d0958.html').read_text().strip()=='google-site-verification: google0a1030c0186d0958.html'
 for slug,r in json.load(open('releases.json')).items():
  text=Path('projects',slug,'index.html').read_text()
