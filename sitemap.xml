@@ -1,4 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://shahal806.github.io/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://shahal806.github.io/</loc></url>
+  <url><loc>https://shahal806.github.io/projects/orbit/</loc></url>
+  <url><loc>https://shahal806.github.io/projects/pocket-llama-portable/</loc></url>
+  <url><loc>https://shahal806.github.io/projects/kairo/</loc></url>
+  <url><loc>https://shahal806.github.io/projects/local-model-scorecard/</loc></url>
+  <url><loc>https://shahal806.github.io/projects/document-desk/</loc></url>
+  <url><loc>https://shahal806.github.io/projects/checksum-verify-local/</loc></url>
+  <url><loc>https://shahal806.github.io/local-model-scorecard/</loc></url>
+  <url><loc>https://shahal806.github.io/document-desk/</loc></url>
+  <url><loc>https://shahal806.github.io/checksum-verify-local/</loc></url>
 </urlset>

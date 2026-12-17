@@ -1,0 +1,1 @@
+{"manifest_version":3,"name":"Kairo Workspace","version":"0.3.0","action":{"default_title":"Open Kairo"},"background":{"service_worker":"launch.js"},"icons":{"192":"icons/icon-192.png"},"commands":{"_execute_action":{"suggested_key":{"default":"Alt+Shift+K"}}}}

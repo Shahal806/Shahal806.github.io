@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kairo</title>
+<meta name="theme-color" content="#0b0d0c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Kairo">
+<link rel="icon" href="icons/favicon.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="vendor/tabler/tabler-icons.min.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div id="app">
+  <nav class="rail" id="rail" aria-label="Main">
+    <a class="brand" href="#home"><img src="icons/icon-192.png" alt=""><span>Kairo</span></a>
+    <div class="navlist" id="navlist"></div>
+    <a class="navi set" href="#settings" data-nav="settings"><i class="ti ti-settings"></i><span>Settings</span></a>
+  </nav>
+  <div class="main">
+    <header class="top" id="top">
+      <button class="ib back" id="backbtn" aria-label="Back" hidden><i class="ti ti-chevron-left"></i></button>
+      <h1 id="title">Kairo</h1>
+      <div class="topacts" id="topacts"></div>
+      <button class="ib" id="openpad" title="Scratchpad (Alt+J)" aria-label="Scratchpad"><i class="ti ti-pencil"></i></button>
+      <button class="ib" id="searchbtn" aria-label="Search everything"><i class="ti ti-search"></i></button>
+      <a class="ib mobset" href="#settings" aria-label="Settings"><i class="ti ti-settings"></i></a>
+    </header>
+    <main id="view" tabindex="-1"></main>
+  </div>
+  <nav class="tabs" id="tabs" aria-label="Sections"></nav>
+</div>
+
+<div class="pal" id="pal" hidden>
+  <div class="palbox" role="dialog" aria-label="Search everything">
+    <div class="palin"><i class="ti ti-search"></i><input id="palq" placeholder="Search skills, tools, games, or ask AI" autocomplete="off" aria-label="Search"><kbd>esc</kbd></div>
+    <div class="palres" id="palres"></div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div id="layer"></div>
+
+<script src="vendor/marked.min.js"></script>
+<script src="vendor/purify.min.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ai.js"></script>
+<script src="js/chat.js"></script>
+<script src="js/skills.js"></script>
+<script src="js/tools.js"></script>
+<script src="js/pdf.js"></script>
+<script src="js/games.js"></script>
+<script src="pad.js"></script>
+<script src="start.js"></script>
+</body>
+</html>

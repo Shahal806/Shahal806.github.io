@@ -1,0 +1,20 @@
+name: Verify portfolio and published downloads
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+      - run: |
+          python scripts/render.py
+          git diff --exit-code
+          python scripts/check.py
+      - if: github.event_name != 'pull_request'
+        run: python scripts/check.py --assets

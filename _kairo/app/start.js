@@ -1,0 +1,1 @@
+{const DROP=["Money","Freight","PDF"];E.items=E.items.filter(i=>!DROP.includes(i.g));E.index=E.index.filter(e=>!e.href.startsWith("#t-")||E.items.some(i=>"#t-"+i.id===e.href));}E.start()
