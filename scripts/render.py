@@ -294,8 +294,6 @@ def page(path, title, desc, body, pic, kind, active='overview', inspector='', sh
         f'<a href="/sitemap.xml">Sitemap</a>'
         f'</nav></div></footer></body></html>'
     )
-    if path == '/studio/':
-        html = html.replace('href="/#', 'href="/studio/#')
     dest = Path('.' + path) / 'index.html'
     dest.parent.mkdir(exist_ok=True, parents=True)
     dest.write_text(html)
@@ -395,18 +393,6 @@ home += (
     '<p>Account-free peer-to-peer file and clipboard transfer between phones and computers using Flutter and WebRTC.</p></div>'
     '<a class="pill-btn" href="https://github.com/Shahal806/relay">View repository ↗</a>'
     '</div></section>'
-)
-
-page(
-    '/studio/',
-    'Shahal (Kaizen) — Private, Offline-First Software',
-    'Independent software studio by Shahal (Kaizen): FixMyDoc, Orbit, Kairo, Pocket Llama, Relay, and offline-first browser and CLI tools.',
-    home,
-    'fixmydoc',
-    'WebSite',
-    active='overview',
-    inspector=home_inspector(),
-    show_search=True
 )
 
 for p in projects:
