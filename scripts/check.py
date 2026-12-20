@@ -48,3 +48,4 @@ assert 'href="#developments"' in home and 'id="developments"' in home
 assert home.index('id="project-gallery"') < home.index('id="developments"') < home.index('id="relay"')
 assert home.count('id="relay"') == 1
 assert '/studio/' in home
+assert shelf.count('class="project-fact"') == 15, 'Each project needs a distinct fun fact'
