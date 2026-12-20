@@ -2,7 +2,13 @@ import json,hashlib,re,sys,subprocess,xml.etree.ElementTree as ET
 from pathlib import Path
 from urllib.parse import urlsplit
 urls=[v.text for v in ET.parse('sitemap.xml').iterfind('.//{*}loc')]
-assert len(urls)==len(set(urls))==12
+assert len(urls)==len(set(urls))
+showcases=list(Path('workshop/projects').glob('*/index.html'))
+assert len(showcases)==15
+assert all('https://shahal806.github.io/'+p.parent.as_posix()+'/' in urls for p in showcases)
+assert 'https://shahal806.github.io/' in urls and 'https://shahal806.github.io/studio/' in urls
+assert 'Dolce far niente' in Path('index.html').read_text()
+assert 'noindex' not in Path('index.html').read_text()
 assert Path('google0a1030c0186d0958.html').read_text().strip()=='google-site-verification: google0a1030c0186d0958.html'
 for slug,r in json.load(open('releases.json')).items():
  text=Path('projects',slug,'index.html').read_text()

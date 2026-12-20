@@ -294,6 +294,8 @@ def page(path, title, desc, body, pic, kind, active='overview', inspector='', sh
         f'<a href="/sitemap.xml">Sitemap</a>'
         f'</nav></div></footer></body></html>'
     )
+    if path == '/studio/':
+        html = html.replace('href="/#', 'href="/studio/#')
     dest = Path('.' + path) / 'index.html'
     dest.parent.mkdir(exist_ok=True, parents=True)
     dest.write_text(html)
@@ -396,7 +398,7 @@ home += (
 )
 
 page(
-    '/',
+    '/studio/',
     'Shahal (Kaizen) — Private, Offline-First Software',
     'Independent software studio by Shahal (Kaizen): FixMyDoc, Orbit, Kairo, Pocket Llama, Relay, and offline-first browser and CLI tools.',
     home,
@@ -460,6 +462,7 @@ for p in projects:
     )
 
 urls = ['/'] + [detail(p) for p in projects] + ['/' + p[0] + '/' for p in projects[3:]]
+urls += ['/studio/'] + ['/' + p.parent.as_posix() + '/' for p in sorted(Path('workshop/projects').glob('*/index.html'))]
 Path('sitemap.xml').write_text(
     '<?xml version="1.0" encoding="UTF-8"?>\n'
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
