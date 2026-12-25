@@ -23,3 +23,9 @@ Tools register via E.reg in app/js/core.js. In app/js/tools.js add a unique ID a
     })
 
 Use textContent for user input and release timers via E.cur.cleanup where applicable. Bundled code executes with access to local data. Never load untrusted plugins.
+
+## Author
+
+Kairo is made by [Shahal806](https://github.com/Shahal806). Copyright (c) 2026 Shahal806.
+
+The libraries in `app/vendor` belong to their own authors and keep their own licences: JSZip, Leaflet, marked, PDF.js, DOMPurify, QR Code Generator, SheetJS and Tabler Icons.
