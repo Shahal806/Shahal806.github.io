@@ -17,4 +17,6 @@ Static HTML and CSS portfolio for **Shahal (Kaizen)** — zero tracking, no clie
 
 The four browser studios (**FixMyDoc**, **Local Model Scorecard**, **Document Desk**, and **Local SHA-256 Checker**) are deployed from their own repositories under `shahal806.github.io/<repo>/`.
 
+**Last Bar** is playable from `last-bar/`, a copy of `web/` in [its own repository](https://github.com/Shahal806/lastbar). Copy the folder again after changing the game.
+
 Kairo's build and smoke-test instructions live in [_kairo/README.md](./_kairo/README.md).

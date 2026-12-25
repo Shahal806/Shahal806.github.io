@@ -10,13 +10,19 @@
 <label for="search">Find a project</label><input id="search" type="search" placeholder="Search names, categories, or features" autocomplete="off">
 <div class="chips" role="group" aria-label="Project category">
 <button type="button" data-filter="all" aria-pressed="true">All</button>
+<button type="button" data-filter="game" aria-pressed="false">Games</button>
 <button type="button" data-filter="browser" aria-pressed="false">Browser &amp; Chrome</button>
 <button type="button" data-filter="desktop" aria-pressed="false">Desktop</button>
 <button type="button" data-filter="open" aria-pressed="false">Open source</button>
 <button type="button" data-filter="development" aria-pressed="false">In development</button>
-</div><p class="status" id="results" role="status">15 projects</p></div>
+</div><p class="status" id="results" role="status">16 projects</p></div>
 <p id="empty" class="empty" hidden>No matches. Try a different search or category.</p>
 <div class="shelf" id="shelf">
+<article data-project-card data-category="game" class="card">
+<div class="card-meta"><span class="tag">Game</span><span class="number mark-3" aria-hidden="true">▮</span></div>
+<h2><a href="/workshop/projects/last-bar/">Last Bar</a></h2><p>Find the charger in a dark maze. For Windows, the R36S, Chrome, and any browser.</p>
+<details class="project-fact"><summary>The battery is your light and your score</summary><p>Light shows the walls but wakes the thing in the maze. Whatever charge is left at the end is your score.</p></details>
+<div class="actions"><a class="primary" href="/last-bar/">Play <span aria-hidden="true">↗</span></a><a class="details" href="/workshop/projects/last-bar/">Details</a></div></article>
 <span class="legacy-anchor" id="browser" aria-hidden="true"></span>
 <article data-project-card data-category="browser" class="card">
 <div class="card-meta"><span class="tag">Chrome extension</span><span class="number mark-0" aria-hidden="true">◫</span></div>

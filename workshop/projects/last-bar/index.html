@@ -1,0 +1,52 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Last Bar · Shahal</title><meta name="description" content="A small maze game where the battery is your only light. Play it in the browser or get it for Windows, the R36S, Chrome and Linux.">
+<link rel="canonical" href="https://shahal806.github.io/workshop/projects/last-bar/"><link rel="icon" href="/last-bar/icon.png">
+<meta property="og:title" content="Last Bar"><meta property="og:description" content="A small maze game where the battery is your only light."><meta property="og:image" content="https://shahal806.github.io/workshop/assets/last-bar-poster.png"><meta property="og:url" content="https://shahal806.github.io/workshop/projects/last-bar/">
+<style>
+@font-face{font-family:"Jersey 15";font-display:swap;src:url(/last-bar/fonts/jersey-15-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Atkinson Hyperlegible";font-display:swap;src:url(/last-bar/fonts/atkinson-hyperlegible-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Atkinson Hyperlegible";font-weight:700;font-display:swap;src:url(/last-bar/fonts/atkinson-hyperlegible-latin-700-normal.woff2) format("woff2")}
+:root{color-scheme:dark;--night:#1b1230;--wall:#5b4688;--straw:#f6dfa4;--red:#e5484d;--soft:#d9cfe8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--night);color:#fff;font:18px/1.55 "Atkinson Hyperlegible",Verdana,sans-serif}
+a{color:inherit;text-underline-offset:4px}a:focus-visible,summary:focus-visible,video:focus-visible{outline:3px solid var(--straw);outline-offset:4px}
+.wrap{width:min(1080px,calc(100% - 40px));margin:auto}
+.bar{display:flex;justify-content:space-between;gap:16px;padding:18px 0;font-weight:700}.bar a{text-decoration:none;min-height:44px;display:flex;align-items:center}.bar a:hover{text-decoration:underline}
+.top{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:48px;align-items:center;padding:28px 0 76px}
+h1,h2,h3{font-family:"Jersey 15","Courier New",monospace;font-weight:400;line-height:1;margin:0}
+h1{font-size:clamp(76px,11vw,132px);color:var(--straw);line-height:.8}h2{font-size:clamp(40px,5vw,56px);color:var(--straw)}h3{font-size:32px;color:var(--straw)}
+.lead{font-size:21px;margin:26px 0 28px;max-width:32ch}
+.play{display:inline-flex;align-items:center;min-height:56px;padding:0 26px;border-radius:8px;background:var(--red);box-shadow:0 6px 0 #97262f;font:400 28px/1 "Jersey 15",monospace;text-decoration:none}.play:active{transform:translateY(5px);box-shadow:0 1px 0 #97262f}
+.more{display:inline-block;margin:22px 0 0 20px;font-weight:700}
+video{display:block;width:100%;aspect-ratio:4/3;background:var(--night);border:4px solid var(--wall);image-rendering:pixelated}
+.small{font-size:16px;color:var(--soft);margin:12px 0 0}
+section{padding:0 0 76px}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:28px}.how p{margin:10px 0 0;color:var(--soft)}
+.get-list{list-style:none;margin:28px 0 0;padding:0}.get-list>li{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:48px;padding:30px 0;border-top:4px solid var(--wall);scroll-margin-top:12px}
+.get{display:inline-flex;align-items:center;min-height:48px;margin-top:16px;padding:0 18px;border-radius:8px;background:var(--straw);color:var(--night);font-weight:700;text-decoration:none}.get:hover{background:#fff}
+ol{margin:0;padding-left:1.3em}details{margin-top:12px;font-size:16px}summary{cursor:pointer;min-height:32px}code{overflow-wrap:anywhere}
+table{border-collapse:collapse;width:100%;margin-top:24px}th,td{text-align:left;padding:11px 12px 11px 0;border-top:2px solid var(--wall);vertical-align:top}th{border:0;color:var(--straw)}
+footer{border-top:4px solid var(--wall);padding:24px 0 40px;display:flex;flex-wrap:wrap;gap:8px 28px}
+@media(max-width:760px){.top,.how,.get-list>li{grid-template-columns:minmax(0,1fr);gap:26px}.top{padding:12px 0 56px}section{padding-bottom:56px}.get-list>li{gap:18px}td,th{padding-right:8px;font-size:16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<header class="wrap bar"><a href="/">← Home</a><a href="https://github.com/Shahal806/lastbar">Source on GitHub</a></header>
+<main class="wrap">
+<div class="top"><div><h1>Last<br>Bar</h1><p class="lead">A dark maze, and a battery that is your only light. Reach the charger before the last bar runs out.</p><a class="play" href="/last-bar/">Play in browser</a><a class="more" href="#get">Get the game</a></div>
+<div id="watch"><video controls preload="metadata" playsinline poster="/workshop/assets/last-bar-poster.png" src="/workshop/assets/last-bar.mp4" aria-label="Gameplay of all four lessons and ten levels"></video><p class="small">All four lessons and ten levels, played by the game’s test autopilot, which knows the way. You won’t.</p></div></div>
+<section aria-labelledby="how"><h2 id="how">How it works</h2><div class="how">
+<div><h3>Light costs</h3><p>Hold the light to see the walls. It drains the battery, and the thing in the maze moves while it’s on.</p></div>
+<div><h3>Dark is free</h3><p>Let go and walk from memory. Hit a wall you can’t see and it costs charge, and the thing hears you.</p></div>
+<div><h3>Charge is score</h3><p>Whatever battery is left at the charger is your score. Every maze is new, and there are ten levels.</p></div></div></section>
+<section aria-labelledby="get"><h2 id="get">Get the game</h2><ul class="get-list">
+<li id="windows"><div><h3>Windows</h3><a class="get" href="https://github.com/Shahal806/lastbar/raw/main/dist/last-bar-windows.zip">Download for Windows</a><p class="small">4.2 MB</p></div>
+<div><ol><li>Extract the whole folder.</li><li>Open <b>Last Bar.exe</b>.</li></ol><p class="small">64-bit. The program isn’t signed, so Windows may ask first: choose More info, then Run anyway. F11 switches to full screen.</p><details><summary>SHA-256 of last-bar-windows.zip</summary><code>6fc06e35e34429f53c389b86665dea635189ee5674441ab70b9b8047bed98258</code></details></div></li>
+<li id="handheld"><div><h3>R36S and PortMaster</h3><a class="get" href="https://github.com/Shahal806/lastbar/raw/main/dist/lastbar.zip">Download the port</a><p class="small">43 KB</p></div>
+<div><ol><li>Extract it into the <b>ports</b> folder on the SD card.</li><li>Restart the menu and open Last Bar under Ports.</li></ol><p class="small">Played on an R36S with dArkOSen. It needs PortMaster on the device and isn’t in PortMaster’s own catalogue yet.</p><details><summary>SHA-256 of lastbar.zip</summary><code>49637d95d220ed52a5700916a6694e29d32e72e0027e0769872ea77cc5743e9a</code></details></div></li>
+<li id="extension"><div><h3>Chrome extension</h3><a class="get" href="https://github.com/Shahal806/lastbar/raw/main/dist/last-bar-extension.zip">Download the extension</a><p class="small">69 KB</p></div>
+<div><ol><li>Extract it to a folder you’ll keep.</li><li>Open <b>chrome://extensions</b> and turn on Developer mode.</li><li>Choose <b>Load unpacked</b>, pick the folder, then click the battery icon.</li></ol><p class="small">Also for Edge, Brave and other Chromium browsers. No permissions, works offline. Not in the Chrome Web Store.</p><details><summary>SHA-256 of last-bar-extension.zip</summary><code>277f81592244d8919a98344a7469e22f5604a96dad28a44a25e62f132f7bd277</code></details></div></li>
+<li id="love"><div><h3>Linux and macOS</h3><a class="get" href="https://github.com/Shahal806/lastbar/raw/main/dist/last-bar.love">Download the .love file</a><p class="small">14 KB</p></div>
+<div><ol><li>Install <a href="https://love2d.org/">LÖVE 11.5</a>.</li><li>Open <b>last-bar.love</b> with it.</li></ol><p class="small">Tested on Linux. It hasn’t been tried on a Mac.</p><details><summary>SHA-256 of last-bar.love</summary><code>ea223be789c1625050e1a2c0e7fc23b51395175d92e337e56e4ef551750a09d1</code></details></div></li>
+</ul></section>
+<section aria-labelledby="keys"><h2 id="keys">Controls</h2><table><thead><tr><th>Action</th><th>Handheld or gamepad</th><th>Keyboard</th></tr></thead><tbody>
+<tr><td>Walk</td><td>D-pad or stick</td><td>Arrows or WASD</td></tr><tr><td>Light</td><td>Hold A</td><td>Hold Space</td></tr></tbody></table><p class="small">On a phone, use the pad and the Light button under the screen.</p></section>
+</main><footer class="wrap"><span>Made by Shahal</span><a href="https://github.com/Shahal806/lastbar/blob/main/LICENSE">MIT licence</a><a href="/#project-gallery">All projects</a></footer></body></html>

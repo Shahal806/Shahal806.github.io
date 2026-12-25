@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Last Bar. Copyright (c) 2026 Shahal806. MIT licence: https://opensource.org/license/mit -->
+<title>Last Bar</title>
+<meta name="description" content="A small maze game where the battery is your only light.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="canonical" href="https://shahal806.github.io/last-bar/">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<header><h1>Last Bar</h1><button id="snd" aria-pressed="true">Sound on</button><button id="new">New maze</button></header>
+<div class="unit">
+ <div id="pad" role="group" aria-label="Direction pad. On a keyboard use the arrow keys."><i></i><i></i><b></b></div>
+ <div class="glass"><canvas id="c" width="640" height="480" role="img" aria-label="Game screen"></canvas></div>
+ <button id="light">Light</button>
+</div>
+<p id="say" role="status">Press Light to start.</p>
+<div id="pick"><button id="down" aria-label="Easier level">&lsaquo;</button><span id="lv">Level 1</span><button id="up" aria-label="Harder level">&rsaquo;</button><button id="teach">How to play</button></div>
+<ul class="how">
+ <li><strong>Hold the light to see</strong>It drains the battery, and the thing in the maze moves while it's on.</li>
+ <li><strong>Walk in the dark</strong>Walking is free and silent. Hitting a wall you can't see costs charge, and the thing hears it.</li>
+ <li><strong>Reach the blinking charger</strong>Your score is the battery you have left. Every maze is new, and there are ten levels.</li>
+</ul>
+<p class="keys">Keyboard: arrows or WASD to walk, hold Space for light. Gamepad: d-pad and A.</p>
+</main>
+<script src="rules.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

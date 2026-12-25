@@ -4,7 +4,7 @@ from urllib.parse import urlsplit
 urls=[v.text for v in ET.parse('sitemap.xml').iterfind('.//{*}loc')]
 assert len(urls)==len(set(urls))
 showcases=list(Path('workshop/projects').glob('*/index.html'))
-assert len(showcases)==15
+assert len(showcases)==16
 assert all('https://shahal806.github.io/'+p.parent.as_posix()+'/' in urls for p in showcases)
 assert 'https://shahal806.github.io/' in urls and 'https://shahal806.github.io/studio/' in urls
 assert 'Dolce far niente' in Path('index.html').read_text()
@@ -41,11 +41,17 @@ print('Checks passed')
 # Catalog navigation and project status are part of the published interface.
 shelf = Path('studio/index.html').read_text()
 assert shelf.count('type="search"') == 1, 'Classic Catalog should have one search field'
-assert shelf.count('data-project-card') == 15, 'Project shelf should show all 15 projects'
+assert shelf.count('data-project-card') == 16, 'Project shelf should show all 16 projects'
 assert 'data-filter="all"' in shelf and 'data-filter="development"' in shelf
 home = Path('index.html').read_text()
 assert 'href="#developments"' in home and 'id="developments"' in home
 assert home.index('id="project-gallery"') < home.index('id="developments"') < home.index('id="relay"')
 assert home.count('id="relay"') == 1
 assert '/studio/' in home
-assert shelf.count('class="project-fact"') == 15, 'Each project needs a distinct fun fact'
+assert shelf.count('class="project-fact"') == 16, 'Each project needs a distinct fun fact'
+
+# Last Bar: the page, its files and the playable copy belong together.
+game = Path('workshop/projects/last-bar/index.html').read_text()
+assert 'href="/last-bar/"' in game and Path('workshop/assets/last-bar.mp4').exists()
+for name in ('index.html', 'style.css', 'rules.js', 'game.js', 'icon.png'):
+ assert Path('last-bar', name).exists(), name
