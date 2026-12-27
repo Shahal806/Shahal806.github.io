@@ -295,6 +295,7 @@ def page(path, title, desc, body, pic, kind, active='overview', inspector='', sh
         f'<a href="{gh}">GitHub ↗</a>'
         f'<a href="https://huggingface.co/sharah">Hugging Face ↗</a>'
         f'<a href="/sitemap.xml">Sitemap</a>'
+        '<a href="/privacy/">Privacy &amp; cookies</a>'
         f'</nav></div></footer></body></html>'
     )
     dest = Path('.' + path) / 'index.html'
@@ -451,7 +452,7 @@ for p in projects:
     )
 
 urls = ['/'] + [detail(p) for p in projects] + ['/' + p[0] + '/' for p in projects[3:]]
-urls += ['/last-bar/', '/studio/'] + ['/' + p.parent.as_posix() + '/' for p in sorted(Path('workshop/projects').glob('*/index.html'))]
+urls += ['/last-bar/', '/studio/', '/privacy/'] + ['/' + p.parent.as_posix() + '/' for p in sorted(Path('workshop/projects').glob('*/index.html'))]
 Path('sitemap.xml').write_text(
     '<?xml version="1.0" encoding="UTF-8"?>\n'
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
