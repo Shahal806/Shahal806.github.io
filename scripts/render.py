@@ -47,7 +47,7 @@ projects = [
         'fixmydoc',
         'FixMyDoc',
         'Private, offline-ready PDF & document studio',
-        '48 standalone tools to merge, split, compress, edit, redact, protect, OCR, and convert PDFs, Word, Excel, Markdown, and JSON locally in your browser.',
+        'Standalone tools to merge, split, compress, edit, redact, protect, OCR, and convert PDFs, Word, Excel, Markdown, and JSON locally in your browser.',
         'fixmydoc',
         'Browser',
         'Open any standalone tool directly by hash (#merge, #split, #redact, #ocr, #word, #excel) or press Ctrl+K to jump between tools. Everything runs on your device, works offline after the first visit, and exports clean UTF-8 and Arabic PDFs.',

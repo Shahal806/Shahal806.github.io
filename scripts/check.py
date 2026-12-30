@@ -41,14 +41,17 @@ print('Checks passed')
 # Catalog navigation and project status are part of the published interface.
 shelf = Path('studio/index.html').read_text()
 assert shelf.count('type="search"') == 1, 'Classic Catalog should have one search field'
-assert shelf.count('data-project-card') == 16, 'Project shelf should show all 16 projects'
+assert shelf.count('data-project-card') == 17, 'Project shelf should show all 17 projects'
 assert 'data-filter="all"' in shelf and 'data-filter="development"' in shelf
 home = Path('index.html').read_text()
 assert 'href="#developments"' in home and 'id="developments"' in home
 assert home.index('id="project-gallery"') < home.index('id="developments"') < home.index('id="relay"')
 assert home.count('id="relay"') == 1
 assert '/studio/' in home
-assert shelf.count('class="project-fact"') == 16, 'Each project needs a distinct fun fact'
+for page in (home, shelf):
+ assert 'href="/wakethief/"' in page
+ assert 'href="https://github.com/Shahal806/wakethief"' in page
+assert shelf.count('class="project-fact"') == 17, 'Each project needs a distinct fun fact'
 
 # Last Bar: the page, its files and the playable copy belong together.
 game = Path('workshop/projects/last-bar/index.html').read_text()
